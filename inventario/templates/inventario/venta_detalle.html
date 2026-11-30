@@ -16,6 +16,7 @@
 .anulada-aviso{background:#fdecea; border:1px solid #f3b8b3; color:#8a1c14; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:14px}
 .anulada-aviso b{display:block; font-size:17px; letter-spacing:.5px}
 .anular-box summary{cursor:pointer; color:#b42318; font-weight:700}
+.campo-secreto{-webkit-text-security:disc}
 
 @media print{
   .menu, .barra, .nav-inferior, .hoja-mas, .pie, .no-imprimir, .alert{display:none !important}
@@ -88,13 +89,28 @@
       <p class="small text-muted mb-2">La venta no se borra: queda marcada como anulada y las cantidades vuelven al stock de cada producto.</p>
       <label class="small fw-bold" for="motivo">Motivo de la anulación</label>
       <input type="text" name="motivo" id="motivo" class="form-control mb-3" maxlength="200" minlength="3" required
-             placeholder="Ej: error en la cantidad, el cliente devolvió el producto" autocomplete="off">
+             placeholder="Ej: error en la cantidad, el cliente devolvió el producto" autocomplete="off"
+             data-lpignore="true" data-1p-ignore data-bwignore="true">
       <label class="small fw-bold" for="codigo">Código de autorización</label>
-      <input type="password" name="codigo" id="codigo" class="form-control" required autocomplete="off">
+      <input type="text" name="codigo" id="codigo" class="form-control campo-secreto" required
+             autocomplete="off" autocapitalize="off" spellcheck="false"
+             data-lpignore="true" data-1p-ignore data-bwignore="true">
       <div class="form-text mb-3">Pídeselo al Administrador. Sin el código no se puede anular.</div>
       <button class="btn btn-danger" style="border-radius:30px">Confirmar anulación</button>
     </form>
   </details>
   {% endif %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var campo = document.getElementById('codigo');
+  if (campo && !(window.CSS && CSS.supports && CSS.supports('-webkit-text-security', 'disc'))) {
+    campo.type = 'password';
+    campo.setAttribute('autocomplete', 'new-password');
+  }
+})();
+</script>
 {% endblock %}
