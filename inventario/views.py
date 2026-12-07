@@ -191,7 +191,7 @@ def registro(request):
         apellido = request.POST.get('apellido', '').strip()
         correo = request.POST.get('correo', '').strip().lower()
         usuario = request.POST.get('usuario', '').strip().lower()
-
+        
 
         patron_nombre = r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{2,100}"
         if not re.fullmatch(patron_nombre, nombre) or not re.fullmatch(patron_nombre, apellido):
@@ -718,7 +718,7 @@ class EmpleadoForm(forms.ModelForm):
             'nombre': forms.TextInput(attrs={'class': 'form-control'}),
             'apellido': forms.TextInput(attrs={'class': 'form-control'}),
             'correo': forms.TextInput(attrs={'class': 'form-control', 'autocomplete': 'off'}),
-            'telefono': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '0000-0000'}),
+            'telefono': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '0000-0000', 'inputmode': 'tel', 'maxlength': '9', 'pattern': '[0-9]{4}-?[0-9]{4}', 'title': '8 dígitos, por ejemplo 7123-4567'}),
             'direccion': forms.TextInput(attrs={'class': 'form-control'}),
             'usuario': forms.TextInput(attrs={'class': 'form-control', 'autocapitalize': 'none'}),
             'activo': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
@@ -894,7 +894,7 @@ class PerfilForm(forms.ModelForm):
             'nombre': forms.TextInput(attrs={'class': 'form-control'}),
             'apellido': forms.TextInput(attrs={'class': 'form-control'}),
             'correo': forms.TextInput(attrs={'class': 'form-control', 'autocomplete': 'off'}),
-            'telefono': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '0000-0000'}),
+            'telefono': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '0000-0000', 'inputmode': 'tel', 'maxlength': '9', 'pattern': '[0-9]{4}-?[0-9]{4}', 'title': '8 dígitos, por ejemplo 7123-4567'}),
             'direccion': forms.TextInput(attrs={'class': 'form-control'}),
         }
 
@@ -1111,8 +1111,7 @@ class ClienteForm(forms.ModelForm):
         labels = {'nombre': 'Nombre del cliente', 'telefono': 'Teléfono'}
         widgets = {
             'nombre': forms.TextInput(attrs={'class': 'form-control'}),
-            'telefono': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '0000-0000',
-                                               'inputmode': 'tel'}),
+            'telefono': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '0000-0000', 'inputmode': 'tel', 'maxlength': '9', 'pattern': '[0-9]{4}-?[0-9]{4}', 'title': '8 dígitos, por ejemplo 7123-4567'}),
         }
 
     def clean_nombre(self):
