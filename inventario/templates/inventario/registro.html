@@ -51,22 +51,28 @@ body{margin:0; background:#fdfbf7}
 <form method="POST" class="mt-3">
 {% csrf_token %}
 <label class="small fw-bold" for="nombre_input">Nombre *</label>
-<input type="text" id="nombre_input" name="nombre" class="form-control mb-2" required autocomplete="off" value="{{ datos.nombre }}">
+<input type="text" id="nombre_input" name="nombre" class="form-control mb-2" required autocomplete="off" value="{{ datos.nombre }}"
+       minlength="2" maxlength="100" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{2,100}" title="Solo letras y espacios (mínimo 2 letras)">
 
 <label class="small fw-bold" for="apellido_input">Apellido *</label>
-<input type="text" id="apellido_input" name="apellido" class="form-control mb-2" required autocomplete="off" value="{{ datos.apellido }}">
+<input type="text" id="apellido_input" name="apellido" class="form-control mb-2" required autocomplete="off" value="{{ datos.apellido }}"
+       minlength="2" maxlength="100" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{2,100}" title="Solo letras y espacios (mínimo 2 letras)">
 
 <label class="small fw-bold" for="correo_input">Correo *</label>
-<input type="email" id="correo_input" name="correo" class="form-control mb-2" required placeholder="ejemplo@correo.com" autocomplete="off" value="{{ datos.correo }}">
+<input type="email" id="correo_input" name="correo" class="form-control mb-2" required placeholder="ejemplo@correo.com" autocomplete="off" value="{{ datos.correo }}"
+       maxlength="150" title="Escribe un correo válido, por ejemplo ejemplo@correo.com">
 
 <label class="small fw-bold" for="telefono_input">Teléfono *</label>
-<input type="text" id="telefono_input" name="telefono" class="form-control mb-2" required placeholder="0000-0000" autocomplete="off" value="{{ datos.telefono }}">
+<input type="tel" id="telefono_input" name="telefono" class="form-control mb-2" required placeholder="0000-0000" autocomplete="off" value="{{ datos.telefono }}"
+       inputmode="tel" maxlength="9" pattern="[0-9]{4}-?[0-9]{4}" title="8 dígitos, por ejemplo 7123-4567">
 
 <label class="small fw-bold" for="direccion_input">Dirección *</label>
-<input type="text" id="direccion_input" name="direccion" class="form-control mb-2" required placeholder="Ej: Calle principal #123, frente a plaza" autocomplete="off" value="{{ datos.direccion }}">
+<input type="text" id="direccion_input" name="direccion" class="form-control mb-2" required placeholder="Ej: Calle principal #123, frente a plaza" autocomplete="off" value="{{ datos.direccion }}"
+       minlength="5" maxlength="200" title="Escribe tu dirección (mínimo 5 caracteres)">
 
 <label class="small fw-bold" for="usuario_input">Usuario *</label>
-<input type="text" id="usuario_input" name="usuario" class="form-control mb-1" required autocomplete="username" autocapitalize="none" spellcheck="false" value="{{ datos.usuario }}">
+<input type="text" id="usuario_input" name="usuario" class="form-control mb-1" required autocomplete="username" autocapitalize="none" spellcheck="false" value="{{ datos.usuario }}"
+       minlength="3" maxlength="30" pattern="[A-Za-z0-9._]{3,30}" title="De 3 a 30 caracteres: letras, números, punto y guion bajo (sin espacios)">
 <small id="estado_usuario" style="font-size:11px; display:block; margin-bottom:6px">Se propone como nombre.apellido, pero puedes escribir el tuyo.</small>
 <div id="sugerencias_box" style="display:none" class="mb-2">
   <small class="text-danger fw-bold" style="font-size:11px">Ese usuario ya existe, te sugerimos:</small>
@@ -75,7 +81,7 @@ body{margin:0; background:#fdfbf7}
 
 <label class="small fw-bold" for="p1">Contraseña *</label>
 <div class="campo mb-1">
-  <input type="password" id="p1" name="password" class="form-control" required autocomplete="new-password">
+  <input type="password" id="p1" name="password" class="form-control" required maxlength="128" autocomplete="new-password">
   <i class="bi bi-eye" onclick="ver('p1',this)"></i>
 </div>
 <div class="progress mb-1" style="height:6px"><div id="barra" class="progress-bar" style="width:0%"></div></div>
@@ -90,16 +96,16 @@ body{margin:0; background:#fdfbf7}
 
 <label class="small fw-bold" for="p2">Confirmar Contraseña *</label>
 <div class="campo mb-1">
-  <input type="password" id="p2" name="password2" class="form-control" required autocomplete="new-password">
+  <input type="password" id="p2" name="password2" class="form-control" required maxlength="128" autocomplete="new-password">
   <i class="bi bi-eye" onclick="ver('p2',this)"></i>
 </div>
 <small id="coinciden" style="font-size:12px; display:block; margin-bottom:12px"></small>
 
 {% if primer_uso %}
 <label class="small fw-bold" for="codigo_admin">Código secreto de administrador * <span class="text-muted fw-normal">(mínimo 8 caracteres)</span></label>
-<input type="password" id="codigo_admin" name="codigo_admin" class="form-control mb-2" required autocomplete="off" minlength="8">
+<input type="password" id="codigo_admin" name="codigo_admin" class="form-control mb-2" required autocomplete="off" minlength="8" maxlength="64">
 <label class="small fw-bold" for="codigo_admin2">Confirmar código secreto *</label>
-<input type="password" id="codigo_admin2" name="codigo_admin2" class="form-control mb-1" required autocomplete="off" minlength="8">
+<input type="password" id="codigo_admin2" name="codigo_admin2" class="form-control mb-1" required autocomplete="off" minlength="8" maxlength="64">
 <small class="text-muted" style="font-size:11px; display:block; margin-bottom:12px">Guárdalo en un lugar seguro. Podrás cambiarlo después desde la opción "Código admin".</small>
 {% endif %}
 

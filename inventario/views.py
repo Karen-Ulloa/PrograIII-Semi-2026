@@ -192,6 +192,18 @@ def registro(request):
         correo = request.POST.get('correo', '').strip().lower()
         usuario = request.POST.get('usuario', '').strip().lower()
 
+
+        patron_nombre = r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{2,100}"
+        if not re.fullmatch(patron_nombre, nombre) or not re.fullmatch(patron_nombre, apellido):
+            return volver('El nombre y el apellido solo pueden tener letras y espacios (mínimo 2).')
+        telefono = request.POST.get('telefono', '').strip()
+        if len(re.sub(r'\D', '', telefono)) != 8:
+            return volver('El teléfono debe tener 8 dígitos.')
+        try:
+            validate_email(correo)
+        except forms.ValidationError:
+            return volver('Escribe un correo válido.')
+
         codigo = ''
         if primer_uso:
             codigo = request.POST.get('codigo_admin', '')
@@ -228,7 +240,7 @@ def registro(request):
         Empleados.objects.create(
             nombre=nombre, apellido=apellido,
             direccion=request.POST.get('direccion'), correo=correo,
-            telefono=request.POST.get('telefono'), usuario=usuario_final,
+            telefono=telefono, usuario=usuario_final,
             password=make_password(password),
             rol=rol,
         )

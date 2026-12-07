@@ -47,11 +47,12 @@ body{margin:0; background:#fdfbf7}
 <form method="POST" action="{% url 'login' %}" class="mt-4">
 {% csrf_token %}
 <label class="small fw-bold" for="usuario_login">Correo o usuario *</label>
-<input type="text" id="usuario_login" name="usuario" class="form-control mb-3" required autocomplete="username" autocapitalize="none">
+<input type="text" id="usuario_login" name="usuario" class="form-control mb-3" required minlength="3" maxlength="150"
+       autocomplete="username" autocapitalize="none" spellcheck="false" title="Escribe tu usuario o tu correo (mínimo 3 caracteres)">
 
 <label class="small fw-bold" for="pass_login">Contraseña *</label>
 <div class="campo mb-3">
-  <input type="password" id="pass_login" name="password" class="form-control" required autocomplete="current-password">
+  <input type="password" id="pass_login" name="password" class="form-control" required maxlength="128" autocomplete="current-password">
   <i class="bi bi-eye" onclick="ver('pass_login', this)"></i>
 </div>
 
